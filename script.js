@@ -1,10 +1,16 @@
 function playGame() {
+    const rockBtn = document.getElementById('rock');
+    const paperBtn = document.getElementById('paper');
+    const scissorsBtn = document.getElementById('scissors');
+    const resultDisplay = document.getElementById('result');
+    const scoreBoard = document.getElementById('scoreboard');
     const choices = ['rock', 'paper', 'scissors'];
     let score = 0;
     let compScore = 0;
 
-    while (score < 5 && compScore < 5) {
-        const playerChoice = prompt('Enter your choice (rock, paper, or scissors):').toLowerCase();
+    function playRound(playerChoice) {
+        if (score >= 5 || compScore >= 5) return; 
+
         const computerChoice = choices[Math.floor(Math.random() * choices.length)];
         let result = '';
 
@@ -22,14 +28,20 @@ function playGame() {
             compScore++;
         }
 
-        alert(`You chose: ${playerChoice}\nComputer chose: ${computerChoice}\n${result}\nYour Score: ${score}\nComputer Score: ${compScore}`);
+       resultDisplay.innerHTML = 
+  `You chose: ${playerChoice}<br>Computer chose: ${computerChoice}<br><b>${result}</b>`;
+
+        scoreBoard.textContent = `Player: ${score} | Computer: ${compScore}`;
+        if (score === 5) {
+            resultDisplay.innerHTML += '<br>🎉 Congratulations! You won the game!';
+        } else if (compScore === 5) {
+            resultDisplay.innerHTML += '<br>💻 Game Over! Computer won the game!';
+        }
     }
 
-    if (score === 5) {
-        alert('🎉 You won the game!');
-    } else {
-        alert('💻 Computer won the game!');
-    }
+    rockBtn.addEventListener('click', () => playRound('rock'));
+    paperBtn.addEventListener('click', () => playRound('paper'));
+    scissorsBtn.addEventListener('click', () => playRound('scissors'));
 }
 
 playGame();
